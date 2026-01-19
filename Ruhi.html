@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ruhi's Birthday Countdown 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      text-align: center;
+      color: white;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3rem;
+      margin-top: 30px;
+      animation: glow 2s infinite alternate;
+    }
+
+    .message {
+      font-size: 1.6rem;
+      margin: 20px;
+      line-height: 1.6;
+    }
+
+    .timer {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+      font-size: 1.2rem;
+    }
+
+    .time-box {
+      background: rgba(255,255,255,0.2);
+      padding: 15px 20px;
+      border-radius: 12px;
+      min-width: 80px;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .hearts span {
+      position: absolute;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      bottom: -50px;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff; }
+      to { text-shadow: 0 0 25px #ff69b4; }
+    }
+
+    .cake {
+      margin-top: 40px;
+      font-size: 100px;
+      cursor: pointer;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .cut {
+      animation: cutCake 1s forwards;
+    }
+
+    @keyframes cutCake {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2) rotate(5deg); }
+      100% { transform: scale(0.9) rotate(-5deg); }
+    }
+
+    .note {
+      font-size: 1.2rem;
+      margin-top: 10px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💖 COUNTDOWN TO RUHI'S BIRTHDAY 💖</h1>
+
+  <div class="message">
+    🎉 FOR MY RUHI'S BIRTHDAY 🎉<br>
+    🌍 MY LIFE WORLD'S BEST DAY 🌍<br>
+    💕 I LOVE YOU SO MUCH RUHI 💕
+  </div>
+
+  <div class="timer">
+    <div class="time-box"><span id="days">0</span>Days</div>
+    <div class="time-box"><span id="hours">0</span>Hours</div>
+    <div class="time-box"><span id="minutes">0</span>Minutes</div>
+    <div class="time-box"><span id="seconds">0</span>Seconds</div>
+  </div>
+
+  <div class="cake" id="cake">🎂</div>
+  <div class="note">Tap the cake to cut it! 🔪🍰</div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    // 🎂 Countdown target: 28 January 2026, 00:00:00
+    const birthdayDate = new Date("2026-01-28T00:00:00").getTime();
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const diff = birthdayDate - now;
+
+      if (diff <= 0) {
+        document.querySelector(".timer").innerHTML = "🎉🎂 HAPPY BIRTHDAY RUHI 🎂🎉";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").innerText = days;
+      document.getElementById("hours").innerText = hours;
+      document.getElementById("minutes").innerText = minutes;
+      document.getElementById("seconds").innerText = seconds;
+    }, 1000);
+
+    // Floating hearts
+    const hearts = document.getElementById('hearts');
+    const emojis = ["❤️","💖","💕","💘","💝","💞","😍","🥰","😘"];
+
+    setInterval(() => {
+      const span = document.createElement("span");
+      span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      span.style.left = Math.random() * 100 + "vw";
+      span.style.animationDuration = (3 + Math.random() * 3) + "s";
+      hearts.appendChild(span);
+      setTimeout(() => span.remove(), 6000);
+    }, 300);
+
+    // Cake cut animation
+    const cake = document.getElementById("cake");
+    cake.addEventListener("click", () => {
+      cake.classList.add("cut");
+      cake.innerText = "🍰";
+    });
+  </script>
+
+</body>
+</html>
